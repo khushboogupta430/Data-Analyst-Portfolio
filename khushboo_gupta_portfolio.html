@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Khushboo Gupta — Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --navy:#0A1628;
+      --gold:#C9A84C;
+      --cream:#F8F5EF;
+      --text:#1A1A2E;
+      --muted:#6B7280;
+      --border:rgba(201,168,76,0.25);
+      --card-bg:#FFFFFF;
+    }
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh}
+    .portfolio{max-width:900px;margin:40px auto;box-shadow:0 4px 40px rgba(0,0,0,0.10);border-radius:16px;overflow:hidden}
+
+    .hero{background:var(--navy);padding:3rem 2.5rem 2.5rem;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-40px;right:-40px;width:260px;height:260px;border-radius:50%;border:1px solid rgba(201,168,76,0.15);pointer-events:none}
+    .hero::after{content:'';position:absolute;top:20px;right:20px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(201,168,76,0.1);pointer-events:none}
+    .hero-badge{display:inline-block;background:rgba(201,168,76,0.15);color:var(--gold);border:0.5px solid var(--gold);border-radius:20px;padding:4px 14px;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1rem}
+    .hero-name{font-family:'Playfair Display',serif;font-size:2.6rem;font-weight:600;color:#FFFFFF;line-height:1.15;margin-bottom:0.4rem}
+    .hero-name span{color:var(--gold)}
+    .hero-role{font-size:1rem;color:rgba(255,255,255,0.6);font-weight:300;margin-bottom:1.5rem;letter-spacing:0.03em}
+    .hero-summary{font-size:0.92rem;color:rgba(255,255,255,0.75);line-height:1.75;max-width:580px;margin-bottom:2rem;font-weight:300}
+    .hero-contact{display:flex;flex-wrap:wrap;gap:1rem}
+    .contact-pill{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;padding:6px 14px;color:rgba(255,255,255,0.75);font-size:13px}
+    .contact-pill i{color:var(--gold);font-size:15px}
+
+    .section{padding:2rem 2.5rem;background:var(--card-bg);border-bottom:0.5px solid var(--border)}
+    .section:last-child{border-bottom:none}
+    .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+    .section-label{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);font-weight:500}
+    .section-line{flex:1;height:0.5px;background:var(--border)}
+
+    .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .skill-card{background:var(--cream);border:0.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem}
+    .skill-card-title{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .skill-card-title i{color:var(--gold);font-size:16px}
+    .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{background:#EAF0FB;color:#1A4A8A;font-size:11px;padding:3px 10px;border-radius:12px;font-weight:500}
+    .tag.sql{background:#FFF0E5;color:#B84D00}
+    .tag.excel{background:#E5F5E5;color:#1A6A1A}
+    .tag.viz{background:#F3E8FF;color:#6B21A8}
+
+    .project-card{background:var(--cream);border:0.5px solid var(--border);border-radius:12px;padding:1.4rem 1.5rem;margin-bottom:1rem}
+    .project-card:last-child{margin-bottom:0}
+    .project-num{font-size:11px;color:var(--gold);font-weight:500;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px}
+    .project-title{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:0.5rem}
+    .project-desc{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+    .project-highlights{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+    .highlight{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text)}
+    .highlight i{color:var(--gold);font-size:14px;margin-top:2px;flex-shrink:0}
+    .project-tools{display:flex;flex-wrap:wrap;gap:6px}
+    .tool-badge{background:var(--navy);color:rgba(255,255,255,0.85);font-size:11px;padding:3px 10px;border-radius:5px}
+
+    .edu-card{display:flex;gap:16px;align-items:flex-start;padding:1rem 1.2rem;background:var(--cream);border:0.5px solid var(--border);border-radius:10px}
+    .edu-icon{width:40px;height:40px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .edu-icon i{color:var(--gold);font-size:18px}
+    .edu-degree{font-size:14px;font-weight:500;color:var(--navy);margin-bottom:2px}
+    .edu-school{font-size:13px;color:var(--muted)}
+    .edu-note{font-size:12px;color:var(--gold);margin-top:4px}
+
+    .soft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+    .soft-item{background:var(--cream);border:0.5px solid var(--border);border-radius:8px;padding:0.8rem 1rem;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--navy)}
+    .soft-item i{color:var(--gold);font-size:16px}
+
+    .footer{background:var(--navy);padding:1.5rem 2.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+    .footer-text{font-size:12px;color:rgba(255,255,255,0.4)}
+    .footer-name{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--gold)}
+  </style>
+</head>
+<body>
+<div class="portfolio">
+
+  <div class="hero">
+    <div class="hero-badge"><i class="ti ti-chart-bar"></i> Data Analyst Portfolio</div>
+    <div class="hero-name">Khushboo <span>Gupta</span></div>
+    <div class="hero-role">Data Analyst &nbsp;·&nbsp; Fresher &nbsp;·&nbsp; Noida, India</div>
+    <div class="hero-summary">
+      Passionate data analyst with hands-on experience transforming raw data into actionable insights. Skilled in Python, SQL, Excel, Power BI, and Tableau — with a keen eye for storytelling through data visualization and analytical problem-solving.
+    </div>
+    <div class="hero-contact">
+      <div class="contact-pill"><i class="ti ti-map-pin"></i> Noida, India</div>
+      <div class="contact-pill"><i class="ti ti-mail"></i> khushboogupta0131@gmail.com</div>
+      <div class="contact-pill"><i class="ti ti-brand-github"></i> khushboogupta430</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Technical Skills</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="ti ti-code"></i> Programming</div>
+        <div class="skill-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">NumPy</span>
+          <span class="tag">Matplotlib</span>
+          <span class="tag">Seaborn</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="ti ti-database"></i> Database</div>
+        <div class="skill-tags">
+          <span class="tag sql">SQL</span>
+          <span class="tag sql">MySQL</span>
+          <span class="tag sql">Joins & Aggregation</span>
+          <span class="tag sql">Data Querying</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="ti ti-table"></i> Excel</div>
+        <div class="skill-tags">
+          <span class="tag excel">MS Excel</span>
+          <span class="tag excel">Pivot Tables</span>
+          <span class="tag excel">VLOOKUP</span>
+          <span class="tag excel">Dashboard</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title"><i class="ti ti-chart-dots"></i> Visualization</div>
+        <div class="skill-tags">
+          <span class="tag viz">Power BI</span>
+          <span class="tag viz">Tableau</span>
+          <span class="tag viz">DAX</span>
+          <span class="tag viz">Dashboards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Projects</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">Project 01</div>
+      <div class="project-title">Super Store Sales Analysis</div>
+      <div class="project-desc">
+        In-depth data analysis on a retail super store dataset to uncover sales trends, identify top-performing product categories, and understand regional performance patterns.
+      </div>
+      <div class="project-highlights">
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Analyzed sales, profit, and discount patterns across product categories and customer segments</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Identified top-performing and loss-making regions using data aggregation techniques</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Built an interactive Power BI dashboard to visualize KPIs and support business decisions</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Discovered insights to improve profit margins through discount optimization strategies</div>
+      </div>
+      <div class="project-tools">
+        <span class="tool-badge">Power BI</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-num">Project 02</div>
+      <div class="project-title">Employee Attrition Analysis</div>
+      <div class="project-desc">
+        Analyzed HR data to identify key factors driving employee attrition, helping HR teams make data-driven decisions to improve employee retention rates.
+      </div>
+      <div class="project-highlights">
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Explored correlations between attrition and factors like age, salary, job satisfaction, and department</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Created visualizations in Power BI revealing high-risk employee profiles and attrition patterns</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Developed an interactive Power BI dashboard to monitor attrition trends by department and tenure</div>
+        <div class="highlight"><i class="ti ti-arrow-right"></i> Delivered recommendations to reduce attrition by targeting at-risk employee segments</div>
+      </div>
+      <div class="project-tools">
+        <span class="tool-badge">Power BI</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Education</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon"><i class="ti ti-school"></i></div>
+      <div>
+        <div class="edu-degree">Master of Arts — Political Science</div>
+        <div class="edu-school">Indira Gandhi National Open University (IGNOU), Delhi</div>
+        <div class="edu-note">Complementary analytical and research skills applied to data analysis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <span class="section-label">Strengths</span>
+      <div class="section-line"></div>
+    </div>
+    <div class="soft-grid">
+      <div class="soft-item"><i class="ti ti-bulb"></i> Analytical Thinking</div>
+      <div class="soft-item"><i class="ti ti-eye"></i> Attention to Detail</div>
+      <div class="soft-item"><i class="ti ti-messages"></i> Communication</div>
+      <div class="soft-item"><i class="ti ti-puzzle"></i> Problem Solving</div>
+      <div class="soft-item"><i class="ti ti-users"></i> Team Collaboration</div>
+      <div class="soft-item"><i class="ti ti-clock"></i> Time Management</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="footer-name">Khushboo Gupta</div>
+    <div class="footer-text">Data Analyst · Noida, India · Open to opportunities</div>
+  </div>
+
+</div>
+</body>
+</html>
